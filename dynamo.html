@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Paan & Soda - Premium Paan and Soda Shop</title>
+    <meta name="description" content="Experience authentic flavors at Royal Paan & Soda. We offer traditional paan, premium sodas, and special combos. Visit us for the finest quality and taste.">
+    <meta name="keywords" content="paan, soda, meetha paan, masala soda, traditional paan, premium beverages, Indian street food, paan shop near me">
+    <meta property="og:title" content="Royal Paan & Soda - Where Tradition Meets Innovation">
+    <meta property="og:description" content="Discover our exquisite range of traditional paan and premium sodas. Handcrafted with care using 100% natural ingredients.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --cyan-400: #22d3ee;
+            --cyan-600: #0891b2;
+            --purple-500: #a855f7;
+            --pink-600: #db2777;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--emerald-400), var(--cyan-600));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.1);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--emerald-400), var(--cyan-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--emerald-400);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--emerald-400), var(--cyan-400));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #064e3b, #000, #164e63);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.3) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #d1fae5, #cffafe, #d1fae5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1.125rem, 3vw, 1.5rem);
+            color: #d1d5db;
+            margin-bottom: 3rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--emerald-500), var(--cyan-600));
+            color: #fff;
+            box-shadow: 0 0 0 0 var(--emerald-500);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 8rem 0 5rem;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .page-header h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--emerald-400), var(--cyan-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            color: #9ca3af;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 8rem 0;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            color: var(--emerald-400);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: #9ca3af;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            transition: all 0.7s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .category-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .category-card:hover .category-bg {
+            opacity: 1;
+        }
+
+        .category-bg.emerald {
+            background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
+        }
+
+        .category-bg.cyan {
+            background: linear-gradient(135deg, #06b6d4, var(--cyan-600));
+        }
+
+        .category-bg.purple {
+            background: linear-gradient(135deg, var(--purple-500), var(--pink-600));
+        }
+
+        .category-content {
+            position: relative;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 450px;
+        }
+
+        .category-icon {
+            width: 4rem;
+            height: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(12deg);
+        }
+
+        .category-content h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-content > p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-items {
+            list-style: none;
+            margin-top: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-items li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .category-items li:hover {
+            color: #fff;
+        }
+
+        /* About Page */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .about-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 1s;
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .about-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-card h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .about-card p {
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            border-left: 4px solid var(--emerald-500);
+            transition: all 1s;
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--emerald-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 1.125rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 320px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.7s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(0) scale(1.05);
+        }
+
+        .gallery-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .gallery-bg.emerald {
+            background: linear-gradient(135deg, var(--emerald-500), var(--cyan-600));
+        }
+
+        .gallery-bg.purple {
+            background: linear-gradient(135deg, var(--purple-500), var(--pink-600));
+        }
+
+        .gallery-bg.blue {
+            background: linear-gradient(135deg, #3b82f6, var(--cyan-600));
+        }
+
+        .gallery-number {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-text {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.7s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .testimonial-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .testimonial-text {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            color: var(--emerald-400);
+            font-weight: 600;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .form-container {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-container h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--emerald-500);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #6b7280;
+        }
+
+        .form-textarea {
+            resize: none;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .info-icon {
+            width: 3rem;
+            height: 3rem;
+            color: var(--emerald-400);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: #d1d5db;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--pink-600), var(--purple-500));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            margin: 8rem 0;
+            padding: 4rem 2rem;
+            background: linear-gradient(90deg, var(--emerald-600), var(--cyan-600));
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a,
+        .footer-links button {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+        }
+
+        .footer-links a:hover,
+        .footer-links button:hover {
+            color: var(--emerald-400);
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 0.875rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--emerald-500);
+        }
+
+        .newsletter-btn {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(90deg, var(--emerald-500), var(--cyan-600));
+            border: none;
+            border-radius: 0.5rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--emerald-400);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                animation: slideDown 0.3s ease-out;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="logo-text">Royal Paan & Soda</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+                <li><a href="#" class="nav-link" data-page="testimonials">Reviews</a></li>
+                <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay" id="heroOverlay"></div>
+            <div class="hero-content">
+                <h1>Experience The Royal Taste</h1>
+                <p>Where tradition meets innovation in every bite and sip</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('categories')">
+                        Explore Menu
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-secondary" onclick="navigateTo('contact')">
+                        Get in Touch
+                    </button>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down" style="color: var(--emerald-400); font-size: 1.5rem;"></i>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section style="padding: 8rem 0; background: linear-gradient(to bottom, #000, var(--gray-900));">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card animate-on-scroll">
+                        <i class="fas fa-sparkles feature-icon"></i>
+                        <h3>100% Natural</h3>
+                        <p>Fresh ingredients, no artificial colors</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll">
+                        <i class="fas fa-star feature-icon"></i>
+                        <h3>Premium Quality</h3>
+                        <p>Handcrafted with care and expertise</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll">
+                        <i class="fas fa-leaf feature-icon"></i>
+                        <h3>Traditional Recipes</h3>
+                        <p>Authentic flavors passed through generations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section container">
+            <h2>Ready to Taste Excellence?</h2>
+            <p>Visit us today and discover why we're the most loved paan & soda destination</p>
+            <button class="btn btn-primary" style="background: #fff; color: var(--emerald-600);" onclick="navigateTo('contact')">
+                Find Our Location
+            </button>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Our Story</h1>
+                <p>A legacy of taste, tradition, and uncompromising quality</p>
+            </div>
+
+            <div class="about-grid">
+                <div>
+                    <div class="about-card animate-on-scroll" style="margin-bottom: 1.5rem;">
+                        <h2>Founded with Passion</h2>
+                        <p>Established with a vision to bring authentic flavors and premium quality to every customer, Royal Paan & Soda has become a beloved destination for those who appreciate the finer taste of life.</p>
+                    </div>
+                    <div class="about-card animate-on-scroll">
+                        <h2>Our Mission</h2>
+                        <p>To preserve traditional recipes while innovating with modern flavors, ensuring every customer experiences the perfect blend of heritage and creativity in every bite and sip.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Unique Flavors</div>
+                    </div>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Natural Ingredients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categories" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Our Menu</h1>
+                <p>Explore our exquisite range of flavors</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card animate-on-scroll">
+                    <div class="category-bg emerald"></div>
+                    <div class="category-content">
+                        <i class="fas fa-leaf category-icon"></i>
+                        <h3>Traditional Paan</h3>
+                        <p>Authentic flavors crafted with premium betel leaves</p>
+                        <ul class="category-items">
+                            <li><i class="fas fa-chevron-right"></i> Meetha Paan</li>
+                            <li><i class="fas fa-chevron-right"></i> Sada Paan</li>
+                            <li><i class="fas fa-chevron-right"></i> Chocolate Paan</li>
+                            <li><i class="fas fa-chevron-right"></i> Ice Paan</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll">
+                    <div class="category-bg cyan"></div>
+                    <div class="category-content">
+                        <i class="fas fa-sparkles category-icon"></i>
+                        <h3>Premium Soda</h3>
+                        <p>Refreshing beverages with exotic flavors</p>
+                        <ul class="category-items">
+                            <li><i class="fas fa-chevron-right"></i> Masala Soda</li>
+                            <li><i class="fas fa-chevron-right"></i> Lemon Soda</li>
+                            <li><i class="fas fa-chevron-right"></i> Fruit Punch</li>
+                            <li><i class="fas fa-chevron-right"></i> Special Mix</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll">
+                    <div class="category-bg purple"></div>
+                    <div class="category-content">
+                        <i class="fas fa-mug-hot category-icon"></i>
+                        <h3>Special Combos</h3>
+                        <p>Curated combinations for the perfect experience</p>
+                        <ul class="category-items">
+                            <li><i class="fas fa-chevron-right"></i> Paan + Soda</li>
+                            <li><i class="fas fa-chevron-right"></i> Royal Combo</li>
+                            <li><i class="fas fa-chevron-right"></i> Party Pack</li>
+                            <li><i class="fas fa-chevron-right"></i> Festival Special</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll" style="padding: 3rem; background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(219, 39, 119, 0.2)); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 1.5rem; backdrop-filter: blur(10px); text-align: center;">
+                <i class="fas fa-sparkles" style="font-size: 4rem; color: var(--purple-500); margin-bottom: 1rem;"></i>
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem;">Special Festival Offers</h2>
+                <p style="color: #d1d5db; font-size: 1.125rem; margin-bottom: 1.5rem; max-width: 48rem; margin-left: auto; margin-right: auto;">
+                    Get exclusive combos and deals during festive seasons. Ask our staff for current promotions!
+                </p>
+                <button class="btn btn-primary" style="background: linear-gradient(90deg, var(--purple-500), var(--pink-600));" onclick="navigateTo('contact')">
+                    Contact for Bulk Orders
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Visual Delights</h1>
+                <p>A glimpse into our world of flavors</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg emerald"></div>
+                    <div class="gallery-number">1</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Premium Paan</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg purple"></div>
+                    <div class="gallery-number">2</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Special Soda</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg blue"></div>
+                    <div class="gallery-number">3</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Combo Delight</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg emerald"></div>
+                    <div class="gallery-number">4</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Premium Paan</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg purple"></div>
+                    <div class="gallery-number">5</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Special Soda</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg blue"></div>
+                    <div class="gallery-number">6</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Combo Delight</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg emerald"></div>
+                    <div class="gallery-number">7</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Premium Paan</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg purple"></div>
+                    <div class="gallery-number">8</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Special Soda</div>
+                    </div>
+                </div>
+                <div class="gallery-item animate-on-scroll">
+                    <div class="gallery-bg blue"></div>
+                    <div class="gallery-number">9</div>
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Combo Delight</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Page -->
+    <div id="testimonials" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Customer Love</h1>
+                <p>What our customers say about us</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best paan in the city! The quality is exceptional."</p>
+                    <p class="testimonial-author">- Rajesh Kumar</p>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                    <p class="testimonial-text">"Love their ice paan. Absolutely refreshing!"</p>
+                    <p class="testimonial-author">- Priya Sharma</p>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                    <p class="testimonial-text">"Great variety and excellent service. Highly recommended!"</p>
+                    <p class="testimonial-author">- Amit Patel</p>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll" style="margin-top: 5rem; padding: 3rem; background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 1.5rem; backdrop-filter: blur(10px); text-align: center;">
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem;">Share Your Experience</h2>
+                <p style="color: #d1d5db; font-size: 1.125rem; margin-bottom: 1.5rem;">We'd love to hear from you!</p>
+                <button class="btn btn-primary">Leave a Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Get In Touch</h1>
+                <p>We're here to serve you</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="form-container animate-on-scroll">
+                    <h2>Send us a message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-input" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-textarea" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="info-card animate-on-scroll">
+                        <i class="fas fa-map-marker-alt info-icon"></i>
+                        <h3>Visit Us</h3>
+                        <p>123 Royal Street, City Center</p>
+                        <p>Near Famous Mall, State - 123456</p>
+                    </div>
+
+                    <div class="info-card animate-on-scroll">
+                        <i class="fas fa-phone info-icon"></i>
+                        <h3>Call Us</h3>
+                        <p>+91 98765 43210</p>
+                        <p>+91 98765 43211</p>
+                    </div>
+
+                    <div class="info-card animate-on-scroll">
+                        <i class="fas fa-envelope info-icon"></i>
+                        <h3>Email Us</h3>
+                        <p>info@royalpaansoda.com</p>
+                        <p>orders@royalpaansoda.com</p>
+                    </div>
+
+                    <div class="info-card animate-on-scroll">
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-card animate-on-scroll">
+                        <h3>Business Hours</h3>
+                        <div style="display: flex; justify-content: space-between; color: #d1d5db; margin-bottom: 0.5rem;">
+                            <span>Monday - Friday</span>
+                            <span style="color: var(--emerald-400);">10 AM - 11 PM</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: #d1d5db;">
+                            <span>Saturday - Sunday</span>
+                            <span style="color: var(--emerald-400);">9 AM - 12 AM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <span style="font-size: 1.25rem; font-weight: bold; color: #fff;">Royal Paan & Soda</span>
+                    </div>
+                    <p class="footer-description">
+                        Crafting memorable taste experiences since 2014. Quality, tradition, and innovation in every bite.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><button onclick="navigateTo('home')">Home</button></li>
+                        <li><button onclick="navigateTo('about')">About Us</button></li>
+                        <li><button onclick="navigateTo('categories')">Categories</button></li>
+                        <li><button onclick="navigateTo('gallery')">Gallery</button></li>
+                        <li><button onclick="navigateTo('testimonials')">Reviews</button></li>
+                        <li><button onclick="navigateTo('contact')">Contact</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><button onclick="navigateTo('categories')">Traditional Paan</button></li>
+                        <li><button onclick="navigateTo('categories')">Premium Soda</button></li>
+                        <li><button onclick="navigateTo('categories')">Special Combos</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <p class="footer-description mb-4">
+                        Subscribe for special offers and updates
+                    </p>
+                    <form class="newsletter-form" onsubmit="return false;">
+                        <input type="email" class="newsletter-input" placeholder="Your email" required>
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Royal Paan & Soda. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            const navLinks_menu = document.getElementById('navLinks');
+            navLinks_menu.classList.remove('active');
+            
+            const menuToggle = document.getElementById('menuToggle');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            
+            setTimeout(() => {
+                setupScrollAnimations();
+            }, 100);
+        }
+
+        // Menu toggle for mobile
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            
+            if (navLinks.classList.contains('active')) {
+                this.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                this.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Navigation link click handlers
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                navigateTo(pageId);
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', function() {
+            const heroOverlay = document.getElementById('heroOverlay');
+            if (heroOverlay) {
+                const scrollY = window.scrollY;
+                heroOverlay.style.transform = `translateY(${scrollY * 0.5}px)`;
+            }
+        });
+
+        // Scroll animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize scroll animations on page load
+        setupScrollAnimations();
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Newsletter form
+        document.querySelectorAll('.newsletter-form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for subscribing to our newsletter!');
+                this.reset();
+            });
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
